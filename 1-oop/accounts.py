@@ -8,11 +8,11 @@ class BankAccount():
         self.owner = owner
         self.acc_number = acc_number
         self.balance = max(balance, 0)
-        BankAccount.count =+ 1
+        BankAccount.count += 1
 
     def deposit(self, amount: float):
         if amount > 0:
-            self.balance =+ amount
+            self.balance += amount
 
     def withdraw(self, amount:float):
         if amount > self.balance or amount <= 0:
@@ -20,7 +20,7 @@ class BankAccount():
         self.balance -= amount
         return True
 
-    def transfer_to(self, other_account: BankAccount, amount: float):
+    def transfer_to(self, other_account: "BankAccount", amount: float):
         if self.withdraw(amount):
             other_account.deposit(amount)
             return True
